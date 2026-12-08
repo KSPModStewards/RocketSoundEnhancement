@@ -62,7 +62,8 @@ namespace RocketSoundEnhancement
         {
             if (vessel == null) return false;
 
-            if (vessel.Parts.Count <= 1)
+            if (vessel.Parts.Count == 0) return false;
+            if (vessel.Parts.Count == 1)
             {
                 ignoreVessel = vessel.Parts[0].Modules.Contains("ModuleAsteroid") || vessel.Parts[0].Modules.Contains("KerbalEVA");
                 noPhysics = vessel.Parts[0].PhysicsSignificance == 1;
@@ -82,6 +83,11 @@ namespace RocketSoundEnhancement
             audioParent.transform.rotation = vessel.transform.rotation;
             audioParent.transform.position = vessel.transform.position;
             audioParent.transform.parent = vessel.transform;
+
+            if (ShipEffectsConfig.SoundLayerGroups == null)
+                ShipEffectsConfig.Load();
+            if (ShipEffectsConfig.SoundLayerGroups == null)
+                return false;
 
             foreach (var soundLayerGroup in ShipEffectsConfig.SoundLayerGroups)
             {
@@ -281,6 +287,9 @@ namespace RocketSoundEnhancement
                     MachPass = 1;
                 }
             }
+
+            if (ShipEffectsConfig.SoundLayerGroups == null)
+                return;
 
             foreach (var soundLayerGroup in ShipEffectsConfig.SoundLayerGroups)
             {
