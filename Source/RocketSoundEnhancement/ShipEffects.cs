@@ -85,9 +85,9 @@ namespace RocketSoundEnhancement
             audioParent.transform.parent = vessel.transform;
 
             if (ShipEffectsConfig.SoundLayerGroups == null)
+            {
                 ShipEffectsConfig.Load();
-            if (ShipEffectsConfig.SoundLayerGroups == null)
-                return false;
+            }
 
             foreach (var soundLayerGroup in ShipEffectsConfig.SoundLayerGroups)
             {
@@ -287,9 +287,6 @@ namespace RocketSoundEnhancement
                     MachPass = 1;
                 }
             }
-
-            if (ShipEffectsConfig.SoundLayerGroups == null)
-                return;
 
             foreach (var soundLayerGroup in ShipEffectsConfig.SoundLayerGroups)
             {
