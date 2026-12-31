@@ -84,6 +84,8 @@ namespace RocketSoundEnhancement
             audioParent.transform.position = vessel.transform.position;
             audioParent.transform.parent = vessel.transform;
 
+            // if FlightDriver.Start occurs before RocketSoundEnhancement.Start then we could end up in here without ever loading the ShipEffects config.  Try to load it now.
+            // This should maybe be in a modulemanager callback instead
             if (ShipEffectsConfig.SoundLayerGroups == null)
             {
                 ShipEffectsConfig.Load();
