@@ -15,7 +15,7 @@ namespace RocketSoundEnhancement
 
         public static void Load()
         {
-            if (SoundLayerGroups != null || GameDatabase.Instance == null) return;
+            if (SoundLayerGroups != null) return;
             SoundLayerGroups = new Dictionary<PhysicsControl, List<SoundLayer>>();
 
 			foreach (var configNode in GameDatabase.Instance.GetConfigNodes("SHIPEFFECTS_SOUNDLAYERS"))
